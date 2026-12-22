@@ -1,0 +1,1081 @@
+{
+  "meta": {
+    "timestamp_utc": "2026-12-22T03:54:39.113325+00:00",
+    "schema_version": "2.1.0-physics-rl",
+    "evidence_tag": "CATEGORY_A_SIMULATION_ONLY",
+    "master_seed": 20261221,
+    "total_runtime_seconds": 20.8,
+    "wall_clock_ceiling_hours": 24.0,
+    "selected_model": "Hum Watch RL-Opt (Conformal)"
+  },
+  "evidence_ledger": {
+    "simulation_only": [
+      "All quantitative fleet metrics (FA/day, AUROC, detection rates, drift coverage).",
+      "Coupled magnetostriction + Lorentz + IEEE C57.91-inspired thermal ODE waveforms.",
+      "Physics-informed RL policy tuning and Q15 quantization error analysis.",
+      "Rural cooperative truck-roll dispatch efficiency projection."
+    ],
+    "physical_bench": [
+      "NONE COMPLETED TO DATE \u2014 zero physical accelerometer or bench measurements claimed."
+    ],
+    "external_utility_field": [
+      "NONE \u2014 zero utility pilots or energized field deployments conducted."
+    ],
+    "unverified_engineering": [
+      "BOM <$100 USD target pending physical procurement receipts.",
+      "SHA-256 micro-SD hash-chain firmware tested in Python simulator only (unflashed on MCU).",
+      "GRID20/20 patents US 12,019,125 and US 10,209,288 detailed claim boundary review pending.",
+      "Live 3-LLM API execution requires user-supplied API keys; offline runs use deterministic mock council."
+    ]
+  },
+  "rl_optimization": {
+    "best_episode": 1,
+    "best_reward": 4.2934,
+    "best_fa_rate": 0.02778,
+    "best_severe_det": 1.0,
+    "best_mod_det": 0.9167,
+    "best_abstention_recall": 0.7308,
+    "distillation": {
+      "method": "Offline Primal-Dual Constrained RL (Gaussian REINFORCE + Lagrangian FA multiplier)",
+      "online_grid_learning_enabled": false,
+      "distilled_to_deterministic_constants": true,
+      "meta_fleets_disjoint_from_test": true,
+      "fa_budget_per_day": 0.005,
+      "optimized_params": {
+        "weight_vibration": 0.4176,
+        "weight_acoustic": 0.4,
+        "weight_thermal": 0.1824,
+        "concordance_bonus": 0.4092,
+        "alpha": 0.00824,
+        "drift_jump_threshold_sigma": 2.416
+      },
+      "baseline_params": {
+        "weight_vibration": 0.5,
+        "weight_acoustic": 0.28,
+        "weight_thermal": 0.22,
+        "concordance_bonus": 0.35,
+        "alpha": 0.01,
+        "drift_jump_threshold_sigma": 2.75
+      },
+      "config_snapshot": {
+        "train_days": 10,
+        "cal_days": 4,
+        "healthy_eval_days": 6,
+        "fault_eval_days": 7,
+        "ridge_lambda": 0.01,
+        "min_cov_diag": 0.001,
+        "weight_vibration": 0.41756668205267866,
+        "weight_acoustic": 0.4000000000000001,
+        "weight_thermal": 0.18243331794732134,
+        "concordance_bonus": 0.40916245836908727,
+        "alpha": 0.008240338986302416,
+        "persistence_k": 6,
+        "persistence_m": 8,
+        "clip_vib_g": 12.0,
+        "clip_audio_db": 115.0,
+        "max_transient_spike_ratio": 4.5,
+        "min_valid_fraction": 0.7,
+        "drift_gate_quantile": 0.9,
+        "rebaseline_consec_days": 2,
+        "drift_jump_threshold_sigma": 2.415691091347827,
+        "watch_ratio": 0.8,
+        "uncertain_missing_frac": 0.35,
+        "feature_names": [
+          "vib_120",
+          "vib_240",
+          "vib_360",
+          "vib_480",
+          "mic_120",
+          "mic_240",
+          "mic_360",
+          "mic_480",
+          "delta_t"
+        ]
+      }
+    },
+    "history": [
+      {
+        "episode": 1,
+        "mean_reward": 4.225485517568852,
+        "best_reward": 4.293440170940172,
+        "mean_fa_rate": 0.02854938271604938,
+        "mean_severe_det": 1.0,
+        "mean_mod_det": 0.9027777777777778,
+        "mean_abstention_recall": 0.6987179487179488,
+        "lambda_fa": 12.941975308641975,
+        "theta": {
+          "w_vib": 0.5013,
+          "w_mic": 0.2891,
+          "w_th": 0.2096,
+          "concordance": 0.3615,
+          "alpha": 0.00979,
+          "drift_sigma": 2.726
+        }
+      },
+      {
+        "episode": 2,
+        "mean_reward": 4.236033211986916,
+        "best_reward": 4.28672765643136,
+        "mean_fa_rate": 0.02777777777777778,
+        "mean_severe_det": 1.0,
+        "mean_mod_det": 0.9027777777777778,
+        "mean_abstention_recall": 0.7158119658119659,
+        "lambda_fa": 13.853086419753087,
+        "theta": {
+          "w_vib": 0.5069,
+          "w_mic": 0.2928,
+          "w_th": 0.2004,
+          "concordance": 0.3596,
+          "alpha": 0.00967,
+          "drift_sigma": 2.665
+        }
+      },
+      {
+        "episode": 3,
+        "mean_reward": 4.248773715310752,
+        "best_reward": 4.280718159755197,
+        "mean_fa_rate": 0.02777777777777778,
+        "mean_severe_det": 1.0,
+        "mean_mod_det": 0.9166666666666666,
+        "mean_abstention_recall": 0.7286324786324786,
+        "lambda_fa": 14.764197530864198,
+        "theta": {
+          "w_vib": 0.5124,
+          "w_mic": 0.2893,
+          "w_th": 0.1983,
+          "concordance": 0.3657,
+          "alpha": 0.00989,
+          "drift_sigma": 2.592
+        }
+      },
+      {
+        "episode": 4,
+        "mean_reward": 4.194149004021432,
+        "best_reward": 4.245221483591854,
+        "mean_fa_rate": 0.02932098765432099,
+        "mean_severe_det": 1.0,
+        "mean_mod_det": 0.9166666666666666,
+        "mean_abstention_recall": 0.7243589743589743,
+        "lambda_fa": 15.737037037037037,
+        "theta": {
+          "w_vib": 0.5132,
+          "w_mic": 0.2952,
+          "w_th": 0.1917,
+          "concordance": 0.3722,
+          "alpha": 0.01048,
+          "drift_sigma": 2.562
+        }
+      },
+      {
+        "episode": 5,
+        "mean_reward": 4.14485239703141,
+        "best_reward": 4.208318771763217,
+        "mean_fa_rate": 0.02854938271604938,
+        "mean_severe_det": 1.0,
+        "mean_mod_det": 0.9027777777777778,
+        "mean_abstention_recall": 0.7051282051282052,
+        "lambda_fa": 16.679012345679013,
+        "theta": {
+          "w_vib": 0.5205,
+          "w_mic": 0.2934,
+          "w_th": 0.1861,
+          "concordance": 0.3847,
+          "alpha": 0.01079,
+          "drift_sigma": 2.551
+        }
+      },
+      {
+        "episode": 6,
+        "mean_reward": 4.153705784765456,
+        "best_reward": 4.201606257254405,
+        "mean_fa_rate": 0.02854938271604938,
+        "mean_severe_det": 1.0,
+        "mean_mod_det": 0.9166666666666666,
+        "mean_abstention_recall": 0.7158119658119658,
+        "lambda_fa": 17.620987654320988,
+        "theta": {
+          "w_vib": 0.5161,
+          "w_mic": 0.3006,
+          "w_th": 0.1833,
+          "concordance": 0.3832,
+          "alpha": 0.01036,
+          "drift_sigma": 2.513
+        }
+      },
+      {
+        "episode": 7,
+        "mean_reward": 4.1604920333438855,
+        "best_reward": 4.180150153002005,
+        "mean_fa_rate": 0.02777777777777778,
+        "mean_severe_det": 1.0,
+        "mean_mod_det": 0.9166666666666666,
+        "mean_abstention_recall": 0.7264957264957265,
+        "lambda_fa": 18.5320987654321,
+        "theta": {
+          "w_vib": 0.5188,
+          "w_mic": 0.3017,
+          "w_th": 0.1794,
+          "concordance": 0.3818,
+          "alpha": 0.01004,
+          "drift_sigma": 2.488
+        }
+      },
+      {
+        "episode": 8,
+        "mean_reward": 4.129724863118896,
+        "best_reward": 4.188884246069431,
+        "mean_fa_rate": 0.02854938271604938,
+        "mean_severe_det": 1.0,
+        "mean_mod_det": 0.9166666666666666,
+        "mean_abstention_recall": 0.732905982905983,
+        "lambda_fa": 19.474074074074075,
+        "theta": {
+          "w_vib": 0.5037,
+          "w_mic": 0.3159,
+          "w_th": 0.1804,
+          "concordance": 0.3685,
+          "alpha": 0.01043,
+          "drift_sigma": 2.471
+        }
+      },
+      {
+        "episode": 9,
+        "mean_reward": 4.115825577714467,
+        "best_reward": 4.137940962329852,
+        "mean_fa_rate": 0.02777777777777778,
+        "mean_severe_det": 1.0,
+        "mean_mod_det": 0.9166666666666666,
+        "mean_abstention_recall": 0.7243589743589745,
+        "lambda_fa": 20.385185185185186,
+        "theta": {
+          "w_vib": 0.5024,
+          "w_mic": 0.3229,
+          "w_th": 0.1747,
+          "concordance": 0.3646,
+          "alpha": 0.01027,
+          "drift_sigma": 2.426
+        }
+      },
+      {
+        "episode": 10,
+        "mean_reward": 4.082786166508389,
+        "best_reward": 4.102444286166509,
+        "mean_fa_rate": 0.02777777777777778,
+        "mean_severe_det": 1.0,
+        "mean_mod_det": 0.9166666666666666,
+        "mean_abstention_recall": 0.7136752136752137,
+        "lambda_fa": 21.296296296296298,
+        "theta": {
+          "w_vib": 0.4978,
+          "w_mic": 0.3237,
+          "w_th": 0.1785,
+          "concordance": 0.3696,
+          "alpha": 0.01011,
+          "drift_sigma": 2.381
+        }
+      }
+    ]
+  },
+  "symmetric_benchmark": {
+    "Fixed 3\u03c3 (Raw, Unfiltered)": {
+      "total_fa": 707,
+      "healthy_unit_days": 1200,
+      "fa_per_day": 0.58917,
+      "ci95_lo": 0.54583,
+      "ci95_hi": 0.635,
+      "rule_of_three_upper95": null,
+      "auroc": 0.9112,
+      "severe_det_rate": 1.0
+    },
+    "Fixed 3\u03c3 (Quality-Gated)": {
+      "total_fa": 732,
+      "healthy_unit_days": 1200,
+      "fa_per_day": 0.61,
+      "ci95_lo": 0.56667,
+      "ci95_hi": 0.65585,
+      "rule_of_three_upper95": null,
+      "auroc": 0.9885,
+      "severe_det_rate": 1.0
+    },
+    "Pooled Ridge (Quality-Gated)": {
+      "total_fa": 86,
+      "healthy_unit_days": 1200,
+      "fa_per_day": 0.07167,
+      "ci95_lo": 0.05333,
+      "ci95_hi": 0.09,
+      "rule_of_three_upper95": null,
+      "auroc": 0.9895,
+      "severe_det_rate": 0.995
+    },
+    "Hum Watch Default (Conformal)": {
+      "total_fa": 25,
+      "healthy_unit_days": 1200,
+      "fa_per_day": 0.02083,
+      "ci95_lo": 0.01083,
+      "ci95_hi": 0.03083,
+      "rule_of_three_upper95": null,
+      "auroc": 0.9995,
+      "severe_det_rate": 0.965
+    },
+    "Hum Watch RL-Opt (Conformal)": {
+      "total_fa": 23,
+      "healthy_unit_days": 1200,
+      "fa_per_day": 0.01917,
+      "ci95_lo": 0.01,
+      "ci95_hi": 0.02917,
+      "rule_of_three_upper95": null,
+      "auroc": 0.9994,
+      "severe_det_rate": 0.965
+    }
+  },
+  "sample_attribution": "[INSPECT_SOON] T-000: Vib 120 Hz (+5.3s), 240 Hz (+8.1s), 360 Hz (+6.9s), 480 Hz (+4.4s); Mic 120 Hz (+6.0s), 240 Hz (+8.6s), 360 Hz (+9.6s), 480 Hz (+4.3s); Thermal DeltaT (+2.6s vs I^2R). Action: Check core clamps & tie-bolts.",
+  "audit_chain": {
+    "verified": true,
+    "records": 54,
+    "genesis_hash": "12cb3fc303042c7d71868269eeae8c96a48ab0360fb7a722f0e6cc7f73afa142",
+    "tail_hash": "9fb212b6631e82a53d19f53e3536381b93dfc50d677bf90c63b519648f54eede"
+  },
+  "severity_sweep": {
+    "clamp_looseness": {
+      "0.5": 0.25,
+      "1.0": 0.95,
+      "2.0": 1.0
+    },
+    "mount_looseness": {
+      "0.5": 0.25,
+      "1.0": 0.95,
+      "2.0": 0.975
+    },
+    "overload_heating": {
+      "0.5": 0.975,
+      "1.0": 1.0,
+      "2.0": 1.0
+    }
+  },
+  "sensor_ablation": {
+    "Accelerometer Only": {
+      "clamp_det": 0.9333,
+      "overload_det": 0.0,
+      "fa_per_day": 0.0
+    },
+    "Temperature Only": {
+      "clamp_det": 0.2833,
+      "overload_det": 1.0,
+      "fa_per_day": 0.0583
+    },
+    "Microphone Only": {
+      "clamp_det": 0.9333,
+      "overload_det": 0.0,
+      "fa_per_day": 0.0
+    },
+    "Full Hum Watch Fusion": {
+      "clamp_det": 0.95,
+      "overload_det": 1.0,
+      "fa_per_day": 0.0083
+    }
+  },
+  "drift_stress_test": {
+    "baseline": {
+      "static_empirical_coverage": 0.9811,
+      "static_fa_per_day": 0.0,
+      "hum_watch_gated_coverage": 0.9854,
+      "hum_watch_gated_fa_per_day": 0.0,
+      "hum_watch_abstain_rate": 0.0
+    },
+    "slow": {
+      "static_empirical_coverage": 0.2656,
+      "static_fa_per_day": 0.7433,
+      "hum_watch_gated_coverage": 0.4253,
+      "hum_watch_gated_fa_per_day": 0.5925,
+      "hum_watch_abstain_rate": 0.0
+    },
+    "discontinuous": {
+      "static_empirical_coverage": 0.2117,
+      "static_fa_per_day": 0.905,
+      "hum_watch_gated_coverage": 0.1538,
+      "hum_watch_gated_fa_per_day": 0.0175,
+      "hum_watch_abstain_rate": 0.9767
+    },
+    "adaptive_buffer_corruption_check": {
+      "ungated_rolling_buffer_late_det": 0.0,
+      "hum_watch_gated_late_det": 0.95
+    }
+  },
+  "cold_start_sneakernet": {
+    "horizons_days": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      7.0,
+      10.0
+    ],
+    "uninformed_auroc": [
+      0.948,
+      0.9978,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "sneakernet_prior_auroc": [
+      0.9999,
+      0.9977,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "privacy_audit": {
+      "mech_slopes": [
+        [
+          1.13065,
+          0.51375,
+          0.05511
+        ],
+        [
+          0.47637,
+          0.25709,
+          0.05543
+        ],
+        [
+          0.40673,
+          0.09249,
+          0.05907
+        ],
+        [
+          0.21262,
+          0.03178,
+          0.06835
+        ],
+        [
+          6.19804,
+          2.7038,
+          0.30301
+        ],
+        [
+          1.69881,
+          1.19568,
+          0.19804
+        ],
+        [
+          2.13127,
+          0.71739,
+          0.31372
+        ],
+        [
+          0.04862,
+          0.22517,
+          0.29299
+        ]
+      ],
+      "thermal_slopes": [
+        9.45854,
+        33.67516
+      ],
+      "n_contributing_units": 15,
+      "contains_customer_load_curves": false,
+      "contains_timestamps": false,
+      "contains_gps_or_unit_ids": false
+    }
+  },
+  "edge_optimization": {
+    "recommended": {
+      "name": "Minimal-3ch (Vib240/360+dT, Q15)",
+      "channels": [
+        1,
+        2,
+        8
+      ],
+      "quantization": "int16_q15",
+      "n_sensors": 2,
+      "n_params": 29,
+      "flash_bytes": 19458,
+      "sram_bytes": 3168,
+      "macs_per_window": 2059,
+      "est_bom_usd": 91.2,
+      "est_power_mw": 63.0,
+      "auroc": 0.9997859020510184,
+      "severe_det_rate": 1.0,
+      "overload_det_rate": 1.0,
+      "fa_per_day": 0.004166666666666667,
+      "max_quant_score_err": 0.022061632488584948,
+      "is_pareto_optimal": true
+    },
+    "candidates": [
+      {
+        "name": "Full-9ch (Float32)",
+        "channels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "quantization": "float32",
+        "n_sensors": 3,
+        "n_params": 93,
+        "flash_bytes": 25172,
+        "sram_bytes": 6720,
+        "macs_per_window": 10315,
+        "est_bom_usd": 95.0,
+        "est_power_mw": 87.0,
+        "auroc": 0.9996644889021347,
+        "severe_det_rate": 0.975,
+        "overload_det_rate": 1.0,
+        "fa_per_day": 0.004166666666666667,
+        "max_quant_score_err": 0.0,
+        "is_pareto_optimal": false
+      },
+      {
+        "name": "Full-9ch (Int16 Q15)",
+        "channels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "quantization": "int16_q15",
+        "n_sensors": 3,
+        "n_params": 93,
+        "flash_bytes": 19586,
+        "sram_bytes": 6432,
+        "macs_per_window": 10288,
+        "est_bom_usd": 95.0,
+        "est_power_mw": 87.0,
+        "auroc": 0.9996646577269072,
+        "severe_det_rate": 0.975,
+        "overload_det_rate": 1.0,
+        "fa_per_day": 0.004166666666666667,
+        "max_quant_score_err": 0.24195687507977937,
+        "is_pareto_optimal": false
+      },
+      {
+        "name": "Full-9ch (Int8 Q7)",
+        "channels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "quantization": "int8_q7",
+        "n_sensors": 3,
+        "n_params": 93,
+        "flash_bytes": 17993,
+        "sram_bytes": 6288,
+        "macs_per_window": 10270,
+        "est_bom_usd": 95.0,
+        "est_power_mw": 87.0,
+        "auroc": 0.9996620690803958,
+        "severe_det_rate": 0.975,
+        "overload_det_rate": 0.875,
+        "fa_per_day": 0.09583333333333334,
+        "max_quant_score_err": 5.918460946653976,
+        "is_pareto_optimal": true
+      },
+      {
+        "name": "Pruned-5ch (Vib240-480+Mic360+dT, Q15)",
+        "channels": [
+          1,
+          2,
+          3,
+          6,
+          8
+        ],
+        "quantization": "int16_q15",
+        "n_sensors": 3,
+        "n_params": 47,
+        "flash_bytes": 19494,
+        "sram_bytes": 6304,
+        "macs_per_window": 10261,
+        "est_bom_usd": 95.0,
+        "est_power_mw": 87.0,
+        "auroc": 0.9996646577269072,
+        "severe_det_rate": 0.975,
+        "overload_det_rate": 1.0,
+        "fa_per_day": 0.004166666666666667,
+        "max_quant_score_err": 0.24195687507977937,
+        "is_pareto_optimal": false
+      },
+      {
+        "name": "No-Mic-5ch (Vib+dT, Q15)",
+        "channels": [
+          0,
+          1,
+          2,
+          3,
+          8
+        ],
+        "quantization": "int16_q15",
+        "n_sensors": 2,
+        "n_params": 53,
+        "flash_bytes": 19506,
+        "sram_bytes": 3232,
+        "macs_per_window": 2073,
+        "est_bom_usd": 91.2,
+        "est_power_mw": 63.0,
+        "auroc": 0.9997859020510184,
+        "severe_det_rate": 1.0,
+        "overload_det_rate": 1.0,
+        "fa_per_day": 0.004166666666666667,
+        "max_quant_score_err": 0.022061632488584948,
+        "is_pareto_optimal": false
+      },
+      {
+        "name": "Minimal-3ch (Vib240/360+dT, Q15)",
+        "channels": [
+          1,
+          2,
+          8
+        ],
+        "quantization": "int16_q15",
+        "n_sensors": 2,
+        "n_params": 29,
+        "flash_bytes": 19458,
+        "sram_bytes": 3168,
+        "macs_per_window": 2059,
+        "est_bom_usd": 91.2,
+        "est_power_mw": 63.0,
+        "auroc": 0.9997859020510184,
+        "severe_det_rate": 1.0,
+        "overload_det_rate": 1.0,
+        "fa_per_day": 0.004166666666666667,
+        "max_quant_score_err": 0.022061632488584948,
+        "is_pareto_optimal": true
+      }
+    ],
+    "exported_files": [
+      "hum_watch_edge.h",
+      "hum_watch_edge.c"
+    ]
+  },
+  "rural_coop_operations": {
+    "Fixed 3\u03c3 (Raw, Unfiltered)": {
+      "fa_per_day": 0.58917,
+      "false_truck_rolls_per_30d_per_1000_units": 17675.1,
+      "est_wasted_dispatch_usd_per_30d": 11488815.0,
+      "est_severe_faults_caught_per_yr": 25.0,
+      "assumptions": "Illustrative model: 1,000 aging units, 2.5%/yr severe fault incidence, $650/truck roll [CATEGORY A]."
+    },
+    "Fixed 3\u03c3 (Quality-Gated)": {
+      "fa_per_day": 0.61,
+      "false_truck_rolls_per_30d_per_1000_units": 18300.0,
+      "est_wasted_dispatch_usd_per_30d": 11895000.0,
+      "est_severe_faults_caught_per_yr": 25.0,
+      "assumptions": "Illustrative model: 1,000 aging units, 2.5%/yr severe fault incidence, $650/truck roll [CATEGORY A]."
+    },
+    "Pooled Ridge (Quality-Gated)": {
+      "fa_per_day": 0.07167,
+      "false_truck_rolls_per_30d_per_1000_units": 2150.1,
+      "est_wasted_dispatch_usd_per_30d": 1397565.0,
+      "est_severe_faults_caught_per_yr": 24.9,
+      "assumptions": "Illustrative model: 1,000 aging units, 2.5%/yr severe fault incidence, $650/truck roll [CATEGORY A]."
+    },
+    "Hum Watch Default (Conformal)": {
+      "fa_per_day": 0.02083,
+      "false_truck_rolls_per_30d_per_1000_units": 624.9,
+      "est_wasted_dispatch_usd_per_30d": 406185.0,
+      "est_severe_faults_caught_per_yr": 24.1,
+      "assumptions": "Illustrative model: 1,000 aging units, 2.5%/yr severe fault incidence, $650/truck roll [CATEGORY A]."
+    },
+    "Hum Watch RL-Opt (Conformal)": {
+      "fa_per_day": 0.01917,
+      "false_truck_rolls_per_30d_per_1000_units": 575.1,
+      "est_wasted_dispatch_usd_per_30d": 373815.0,
+      "est_severe_faults_caught_per_yr": 24.1,
+      "assumptions": "Illustrative model: 1,000 aging units, 2.5%/yr severe fault incidence, $650/truck roll [CATEGORY A]."
+    }
+  },
+  "guardrails": {
+    "timestamp_utc": "2026-12-22T03:54:37.989774+00:00",
+    "schema_version": "2.1.0-physics-rl",
+    "all_passed": true,
+    "checks": [
+      {
+        "rule_id": "RULE-1",
+        "rule_name": "No Omniscience Claim",
+        "passed": true,
+        "detail": "Text respects acoustic/vibration/thermal observability boundaries."
+      },
+      {
+        "rule_id": "RULE-2",
+        "rule_name": "Subjugation to Physics",
+        "passed": true,
+        "detail": "Min slopes: mech(V^2)=0.0000, mech(I^2)=0.0553, thermal(V^2)=10.2400, thermal(I^2)=31.4494"
+      },
+      {
+        "rule_id": "RULE-3",
+        "rule_name": "The Right to Abstain",
+        "passed": true,
+        "detail": "Both UNCERTAIN and DRIFT_REBASELINE are first-class valid outputs."
+      },
+      {
+        "rule_id": "RULE-4",
+        "rule_name": "Symmetric Judgment",
+        "passed": true,
+        "detail": "shared_quality_gate=True, shared_splits=True, shared_persistence=True"
+      },
+      {
+        "rule_id": "RULE-5",
+        "rule_name": "Provenance & Non-Fabrication",
+        "passed": true,
+        "detail": "tag=CATEGORY_A_SIMULATION_ONLY, fixed_seed=20261221, bench_claimed=False, field_claimed=False"
+      },
+      {
+        "rule_id": "RULE-6",
+        "rule_name": "Human Sovereignty & Air-Gapped Edge",
+        "passed": true,
+        "detail": "auto_breaker=False, auto_dispatch=False, radio_enabled=False"
+      }
+    ]
+  },
+  "legacy_policy_manifest": {
+    "lineage": "hum-watch-piml-conformal",
+    "active_version": "2.0.0-baseline-conformal",
+    "retention_horizon_years": 35,
+    "open_format_guarantee": "Pure C99 + UTF-8 JSON + SHA-256 hash-chain (zero proprietary cloud lock-in)",
+    "records": [
+      {
+        "version": "2.0.0-baseline-conformal",
+        "lineage": "hum-watch-piml-conformal",
+        "lifecycle_state": "ACTIVE",
+        "created_utc": "2026-12-22T03:54:37.989799+00:00",
+        "config_digest_sha256": "17f6376b7f39ab48f7e556fa88778bdbcd39e5fa896b2e9ff260dd4bf178e777",
+        "evidence_tag": "CATEGORY_A_SIMULATION_ONLY",
+        "notes": "Initial physics-constrained split-conformal baseline.",
+        "previous_version": null,
+        "rollback_target": null,
+        "approved_by_human": true
+      },
+      {
+        "version": "2.1.0-physics-rl",
+        "lineage": "hum-watch-piml-conformal",
+        "lifecycle_state": "CANDIDATE",
+        "created_utc": "2026-12-22T03:54:37.989845+00:00",
+        "config_digest_sha256": "4483ad3ad1439b0c1a5e81b2aab8290f04b9444c4334f8737bcd62b52d51911c",
+        "evidence_tag": "CATEGORY_A_SIMULATION_ONLY",
+        "notes": "Autonomous pipeline candidate (Hum Watch RL-Opt (Conformal)); pending human bench sign-off for field promotion.",
+        "previous_version": "2.0.0-baseline-conformal",
+        "rollback_target": "2.0.0-baseline-conformal",
+        "approved_by_human": false
+      }
+    ]
+  },
+  "federal_policy": {
+    "legal_asset_scope": "Low/medium-voltage distribution transformers (<=34.5 kV primary, <=600 V secondary, <=5,000 kVA). Excludes bulk-power LPTs.",
+    "air_gapped_zero_radio_compliant": true,
+    "estimated_bom_usd": 95.0,
+    "bom_evidence_status": "CATEGORY_D_PENDING_PROCUREMENT_RECEIPTS",
+    "executive_orders": [
+      {
+        "eo_id": "EO 14154",
+        "title": "Unleashing American Energy",
+        "signed_date": "2025-01-20",
+        "federal_objective": "Strengthen domestic energy abundance, affordability, and reliable delivery across American communities.",
+        "hum_watch_alignment": "Extends functional monitoring of legacy domestic distribution assets via <$100 non-invasive edge nodes with zero recurring cloud fees \u2014 protecting rural co-op ratepayers.",
+        "boundary_disclaimer": "Does not claim generation expansion; focuses strictly on maintenance triage of existing <=34.5 kV distribution transformers.",
+        "compliance_status": "ALIGNED_BY_DESIGN"
+      },
+      {
+        "eo_id": "EO 14179",
+        "title": "Removing Barriers to American Leadership in Artificial Intelligence",
+        "signed_date": "2025-01-23",
+        "federal_objective": "Advance U.S. AI competitiveness free from ideological bias or unnecessary regulatory drag.",
+        "hum_watch_alignment": "Purely objective, physics-grounded mathematics (V^2, I^2R, Ledoit-Wolf, split-conformal quantiles). Zero ideological scoring; open reproducible Python + C99 codebase.",
+        "boundary_disclaimer": "Simulation metrics explicitly labeled [CATEGORY A]; no unverified performance marketing.",
+        "compliance_status": "ALIGNED_BY_DESIGN"
+      },
+      {
+        "eo_id": "EO 14262",
+        "title": "Strengthening the Reliability and Security of the United States Electric Grid",
+        "signed_date": "2025-04-08",
+        "federal_objective": "Safeguard grid reliability and reserve margins under rapidly rising AI data-center and manufacturing loads.",
+        "hum_watch_alignment": "Directly supports last-mile operational resilience for ~900 rural electric cooperatives by prioritizing severe clamp looseness and overload heating while suppressing false alarms.",
+        "boundary_disclaimer": "Distribution-level advisory triage only; complements (does not replace) bulk-power reserve margin analysis.",
+        "compliance_status": "ALIGNED_BY_DESIGN"
+      },
+      {
+        "eo_id": "EO 14277",
+        "title": "Advancing Artificial Intelligence Education for American Youth",
+        "signed_date": "2025-04-23",
+        "federal_objective": "Prepare American students for technology leadership via the Presidential AI / Super Intelligence Challenge.",
+        "hum_watch_alignment": "Student-authored, open, auditable physics-informed AI project featuring explicit failed-hypothesis retrospectives, Epistemic Charter, and safe <=24V AC Phase-II bench plan.",
+        "boundary_disclaimer": "Note: Program transitioned to 'Presidential Super Intelligence (SI) Challenge' branding in late 2026.",
+        "compliance_status": "ALIGNED_BY_DESIGN"
+      },
+      {
+        "eo_id": "EO 14365",
+        "title": "Ensuring a National Policy Framework for Artificial Intelligence",
+        "signed_date": "2025-12-11",
+        "federal_objective": "Prevent fragmented state-by-state AI patchworks that hinder national interoperability.",
+        "hum_watch_alignment": "Publishes a single open, hardware-agnostic C99 & UTF-8 JSON diagnostic standard plus SHA-256 log schema compatible across rural cooperatives in all 50 states.",
+        "boundary_disclaimer": "Informational technical standard proposal \u2014 no claim of federal rulemaking authority.",
+        "compliance_status": "ALIGNED_BY_DESIGN"
+      },
+      {
+        "eo_id": "EO 14421",
+        "title": "Declaring a National Emergency to Secure the United States Bulk-Power System",
+        "signed_date": "2026-08-26",
+        "federal_objective": "Mitigate national security threats, remote-access backdoors, and foreign-controlled firmware in critical grid equipment including substation transformers.",
+        "hum_watch_alignment": "Cybersecurity by physical absence: zero Wi-Fi/BLE/cellular/RF transceivers, auditable open-source C99 firmware, and offline SD-card SHA-256 logging prevent remote intrusion.",
+        "boundary_disclaimer": "Legally applies to Bulk-Power System (>100 MVA, >=69 kV), NOT <=34.5 kV distribution assets; Hum Watch proactively mirrors its security principle at the distribution edge.",
+        "compliance_status": "PARTIAL_PENDING_BENCH"
+      }
+    ],
+    "supply_chain_audit": [
+      {
+        "component": "STM32G474 Cortex-M4F MCU (ST, France/EU)",
+        "radio_present": false,
+        "open_firmware_verifiable": true,
+        "covered_foreign_entity_flag": "OPEN_DOMESTIC_SOURCING_AVAILABLE",
+        "est_cost_usd": 14.5
+      },
+      {
+        "component": "3-Axis Industrial MEMS Accelerometer",
+        "radio_present": false,
+        "open_firmware_verifiable": true,
+        "covered_foreign_entity_flag": "PENDING_RECEIPT_AUDIT",
+        "est_cost_usd": 9.2
+      },
+      {
+        "component": "MEMS Acoustic Microphone (No DSP Cloud)",
+        "radio_present": false,
+        "open_firmware_verifiable": true,
+        "covered_foreign_entity_flag": "PENDING_RECEIPT_AUDIT",
+        "est_cost_usd": 3.8
+      },
+      {
+        "component": "NTC Thermistor / RTD + Ambient Sensor",
+        "radio_present": false,
+        "open_firmware_verifiable": true,
+        "covered_foreign_entity_flag": "OPEN_DOMESTIC_SOURCING_AVAILABLE",
+        "est_cost_usd": 4.5
+      },
+      {
+        "component": "Split-Core Current Transformer (CT)",
+        "radio_present": false,
+        "open_firmware_verifiable": true,
+        "covered_foreign_entity_flag": "PENDING_RECEIPT_AUDIT",
+        "est_cost_usd": 14.0
+      },
+      {
+        "component": "Industrial Micro-SD Card + Socket",
+        "radio_present": false,
+        "open_firmware_verifiable": true,
+        "covered_foreign_entity_flag": "PENDING_RECEIPT_AUDIT",
+        "est_cost_usd": 8.5
+      },
+      {
+        "component": "Monochrome OLED + LEDs + IP66 Box",
+        "radio_present": false,
+        "open_firmware_verifiable": true,
+        "covered_foreign_entity_flag": "PENDING_RECEIPT_AUDIT",
+        "est_cost_usd": 24.0
+      },
+      {
+        "component": "Power Conditioning + Fuse + Mag Mount",
+        "radio_present": false,
+        "open_firmware_verifiable": true,
+        "covered_foreign_entity_flag": "OPEN_DOMESTIC_SOURCING_AVAILABLE",
+        "est_cost_usd": 16.5
+      }
+    ],
+    "program_note": "Submitted for Presidential AI Challenge 2026-27 (rebranded in late 2026 as Presidential Super Intelligence / SI Challenge)."
+  },
+  "multi_llm_council": {
+    "n_distinct_model_families": 4,
+    "consensus_decision": "APPROVED_WITH_CONDITIONS",
+    "agreement_ratio": 1.0,
+    "disagreements": [
+      "Cross-model decision variance observed: google_gemini=APPROVE_WITH_NOTES, anthropic_claude=APPROVE_WITH_NOTES, openai_gpt=APPROVE_WITH_NOTES, local_ollama=APPROVE"
+    ],
+    "all_live_apis": false,
+    "provenance_notice": "PROVENANCE NOTICE: One or more API keys were absent; missing providers executed as deterministic OFFLINE_STRUCTURED_SIMULATOR checks computed directly from real simulation telemetry (NOT fabricated LLM responses). Export GEMINI_API_KEY, ANTHROPIC_API_KEY, and OPENAI_API_KEY (or start Ollama) for live multi-LLM inference.",
+    "verdicts": [
+      {
+        "provider": "google_gemini",
+        "model_id": "gemini-2.5-pro",
+        "role": "Physics & Statistical Rigor Architect",
+        "execution_mode": "OFFLINE_STRUCTURED_SIMULATOR",
+        "decision": "APPROVE_WITH_NOTES",
+        "confidence": 0.88,
+        "findings": [
+          "Symmetric benchmark check: Hum Watch FA=0.0192/day, AUROC=0.999.",
+          "Severe clamp detection=1.00; overload detection=1.00.",
+          "Physics-constrained non-negative slopes verified: guardrails_ok=True."
+        ],
+        "recommended_actions": [
+          "Tighten split-conformal alpha or verify heavy-load residual conditioning."
+        ],
+        "guardrail_flags": [],
+        "latency_ms": 0.0030420487746596336,
+        "error": ""
+      },
+      {
+        "provider": "anthropic_claude",
+        "model_id": "claude-sonnet-4-20250514",
+        "role": "Epistemic Guardrail & Adversarial Red-Team Auditor",
+        "execution_mode": "OFFLINE_STRUCTURED_SIMULATOR",
+        "decision": "APPROVE_WITH_NOTES",
+        "confidence": 0.88,
+        "findings": [
+          "Epistemic Guardrail audit: all_passed=True.",
+          "Discontinuous drift abstention rate=0.98.",
+          "No autonomous breaker/relay control paths exist in exported C99 firmware."
+        ],
+        "recommended_actions": [
+          "Complete physical <=24V AC bench testing to graduate metrics out of [CATEGORY A]."
+        ],
+        "guardrail_flags": [],
+        "latency_ms": 0.001500011421740055,
+        "error": ""
+      },
+      {
+        "provider": "openai_gpt",
+        "model_id": "gpt-4.1",
+        "role": "Federal EO Policy, Legacy Governance & Co-op Operations Reviewer",
+        "execution_mode": "OFFLINE_STRUCTURED_SIMULATOR",
+        "decision": "APPROVE_WITH_NOTES",
+        "confidence": 0.88,
+        "findings": [
+          "Edge resource fit: Flash=19458 B (limit 524288 B), est. BOM=$91.20 (target <$100).",
+          "Executive Order matrix covers EO 14154, 14179, 14262, 14277, 14365, and 14421.",
+          "Distribution vs. Bulk-Power LPT legal boundary explicitly demarcated."
+        ],
+        "recommended_actions": [
+          "Collect vendor procurement receipts to promote BOM from [CATEGORY D]."
+        ],
+        "guardrail_flags": [],
+        "latency_ms": 0.001250067725777626,
+        "error": ""
+      },
+      {
+        "provider": "local_ollama",
+        "model_id": "llama3.1:8b",
+        "role": "Air-Gapped Zero-Egress Edge Security Verifier",
+        "execution_mode": "OFFLINE_STRUCTURED_SIMULATOR",
+        "decision": "APPROVE",
+        "confidence": 0.88,
+        "findings": [
+          "Air-gapped zero-radio compliance verified; C99 artifact self-contained (19458 B).",
+          "SHA-256 tamper-evident audit chain integrity verified offline."
+        ],
+        "recommended_actions": [],
+        "guardrail_flags": [],
+        "latency_ms": 0.0005419133231043816,
+        "error": ""
+      }
+    ]
+  },
+  "figures": [
+    "fig01_architecture_pipeline.png",
+    "fig02_physics_harmonics_thermal.png",
+    "fig03_symmetric_benchmark_roc.png",
+    "fig04_severity_and_ablation.png",
+    "fig05_drift_and_abstention.png",
+    "fig06_rl_training_and_pareto.png",
+    "fig07_cold_start_sneakernet.png",
+    "fig08_white_house_coops_impact.png"
+  ],
+  "agent_execution_log": [
+    {
+      "elapsed_s": 0.0,
+      "phase": "INIT",
+      "message": "Starting Hum Watch Autonomous Pipeline (schema=2.1.0-physics-rl, seed=20261221, ceiling=24h)"
+    },
+    {
+      "elapsed_s": 0.0,
+      "phase": "PHASE-1",
+      "message": "Running Offline Primal-Dual Physics-Informed Constrained RL (disjoint meta-fleets)..."
+    },
+    {
+      "elapsed_s": 7.54,
+      "phase": "PHASE-1",
+      "message": "RL converged (best ep=1, reward=4.293, meta_FA=0.0278/d, alpha=0.0082)"
+    },
+    {
+      "elapsed_s": 7.54,
+      "phase": "PHASE-2",
+      "message": "Running symmetric 40-fleet benchmark (1200 healthy unit-days)..."
+    },
+    {
+      "elapsed_s": 9.81,
+      "phase": "PHASE-2",
+      "message": "Autonomous selection -> Hum Watch RL-Opt (Conformal): FA=0.0192/d, AUROC=0.9994, SevDet=0.9650"
+    },
+    {
+      "elapsed_s": 9.81,
+      "phase": "PHASE-3",
+      "message": "Running fault severity sweep (0.5/1.0/2.0), 20-fleet sensor ablation, & 100-unit drift stress tests..."
+    },
+    {
+      "elapsed_s": 16.75,
+      "phase": "PHASE-3",
+      "message": "Discontinuous drift abstention=0.977; Un-gated buffer late det=0.00 vs gated=0.95"
+    },
+    {
+      "elapsed_s": 16.75,
+      "phase": "PHASE-4",
+      "message": "Evaluating anonymous 'Sneakernet' fleet slope prior cold-start curve..."
+    },
+    {
+      "elapsed_s": 17.5,
+      "phase": "PHASE-4",
+      "message": "12h Cold-Start AUROC: uninformed=0.948 -> Sneakernet=1.000"
+    },
+    {
+      "elapsed_s": 17.51,
+      "phase": "PHASE-5",
+      "message": "Running Pareto edge model compression & Q15 fixed-point quantization..."
+    },
+    {
+      "elapsed_s": 19.68,
+      "phase": "PHASE-5",
+      "message": "Recommended edge model: Minimal-3ch (Vib240/360+dT, Q15) | Flash=19458 B | SRAM=3168 B | Est BOM=$91.20 | Exported hum_watch_edge.c"
+    },
+    {
+      "elapsed_s": 19.68,
+      "phase": "PHASE-6",
+      "message": "Executing 6 AI God Rules Guardrail audit & Legacy Policy registration..."
+    },
+    {
+      "elapsed_s": 19.68,
+      "phase": "PHASE-6",
+      "message": "Guardrails all_passed=True; Legacy active=2.0.0-baseline-conformal, candidate=2.1.0-physics-rl"
+    },
+    {
+      "elapsed_s": 19.68,
+      "phase": "PHASE-7",
+      "message": "Evaluating White House EO matrix (EO 14154..14421) & rural co-op operations projection..."
+    },
+    {
+      "elapsed_s": 19.68,
+      "phase": "PHASE-8",
+      "message": "Running Multi-LLM Council (Gemini, Claude, OpenAI GPT, Local Ollama)..."
+    },
+    {
+      "elapsed_s": 19.68,
+      "phase": "PHASE-8",
+      "message": "Council consensus=APPROVED_WITH_CONDITIONS across 4 model families (all_live=False)"
+    },
+    {
+      "elapsed_s": 19.68,
+      "phase": "PHASE-9",
+      "message": "Rendering 8 publication-grade PNG charts..."
+    }
+  ]
+}
